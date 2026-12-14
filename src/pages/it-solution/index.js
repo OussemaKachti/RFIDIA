@@ -309,6 +309,18 @@ const warehouseBenefits = [
   "Réduction des erreurs logistiques et traçabilité renforcée",
 ];
 
+const references = [
+  { name: "Nahrawess", logo: "/a_rfidia/z_refs/nahrawess.png" },
+  { name: "GAT Assurances", logo: "/a_rfidia/z_refs/gat.png" },
+  { name: "Lutex", logo: "/a_rfidia/z_refs/lutex.png" },
+  { name: "Transcom", logo: "/a_rfidia/z_refs/transcom.png" },
+];
+const referencesText = {
+  fr: { eyebrow: "Nos références", title: "Ils nous ont choisis", lead: "Des entreprises tunisiennes qui ont confié leur traçabilité RFID à RFIDIA." },
+  en: { eyebrow: "Our references", title: "They chose RFIDIA", lead: "Tunisian companies that trusted RFIDIA with their RFID traceability." },
+  it: { eyebrow: "Le nostre referenze", title: "Ci hanno scelto", lead: "Aziende tunisine che hanno affidato a RFIDIA la loro tracciabilità RFID." },
+};
+
 const partners = [
   { name: "Confidoo", logo: "/a_rfidia/z_rfid/confidoo.png", tagline: "Plateforme de confiance numérique" },
   { name: "Tagstream", logo: "/a_rfidia/z_rfid/tagstream.png", tagline: "Suivi des actifs en temps réel" },
@@ -1244,6 +1256,36 @@ const ItSolution = () => {
             </div>
           </div>
         </section>
+
+        {/* ── NOS RÉFÉRENCES (mises en avant, juste après le hero) ── */}
+        {(() => {
+          const rt = referencesText[language] || referencesText.fr;
+          return (
+            <section className="rl-refs" aria-labelledby="rl-refs-title">
+              <div className="container">
+                <div className="rl-refs__panel">
+                  <div className="rl-refs__intro">
+                    <span className="rl-refs__eyebrow">
+                      <i aria-hidden /> {rt.eyebrow}
+                    </span>
+                    <h2 id="rl-refs-title" className="rl-refs__title">{rt.title}</h2>
+                    <p className="rl-refs__lead">{rt.lead}</p>
+                  </div>
+                  <ul className="rl-refs__grid">
+                    {references.map((r) => (
+                      <li className="rl-refs__item" key={r.name}>
+                        <span className="rl-refs__logo">
+                          <img src={r.logo} alt={`Logo ${r.name}`} loading="lazy" width="96" height="96" />
+                        </span>
+                        <span className="rl-refs__name">{r.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+          );
+        })()}
 
         {/* ── SOLUTIONS — Explorer split view (.rfx-*) ── */}
         {(() => {
